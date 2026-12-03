@@ -5,6 +5,23 @@ All notable changes to this project are documented here. The format follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Before 1.0, a minor
 version may change the API or configuration.
 
+## 0.3.1 — 2026-12-03
+
+### Fixed
+
+- The admin pages showed every time in UTC while the maintenance form beside them
+  reads and writes `Time.zone`, so one window was shown two ways on the same page.
+  `peerwatch_time` now shows the host's zone for the request (`Time.zone`, with its
+  abbreviation, for example `2026-01-05 14:12 AEDT`). A host that sets a per-user zone
+  around its requests gets each person's zone; one that does not gets
+  `config.time_zone`. Alert emails, notifier text and `peerwatch:maintenance` keep UTC:
+  their readers are in other apps and other zones.
+
+### Upgrade notes
+
+- A view copied with `peerwatch:views` calls `peerwatch_time` and picks up the change
+  without edits.
+
 ## 0.3.0 — 2026-11-16
 
 ### Fixed

@@ -48,7 +48,7 @@ Until the gem is published to RubyGems, install it from a git tag:
 
 ```ruby
 # Gemfile
-gem "peerwatch", git: "https://github.com/jward7/peerwatch", tag: "v0.3.0"
+gem "peerwatch", git: "https://github.com/jward7/peerwatch", tag: "v0.3.1"
 ```
 
 Use the newest tag on the repository's releases page. A git-sourced gem needs `git`

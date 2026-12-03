@@ -17,8 +17,12 @@ module Peerwatch
       value.nil? ? "—" : format("%.2f%%", value)
     end
 
+    # The admin pages show times in the host's zone for this request
+    # (Time.zone, which a host that sets a per-user zone has already set), the
+    # zone the maintenance form reads and writes. Alerts and the rake task keep
+    # UTC: their readers are in other apps and other zones.
     def peerwatch_time(time)
-      time ? time.utc.strftime("%Y-%m-%d %H:%M UTC") : "—"
+      time ? time.in_time_zone.strftime("%Y-%m-%d %H:%M %Z") : "—"
     end
   end
 end

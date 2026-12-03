@@ -150,7 +150,7 @@ In **each** app:
 
 ```ruby
 # Gemfile (from git until the gem is released to RubyGems)
-gem "peerwatch", git: "https://github.com/jward7/peerwatch", tag: "v0.3.0"
+gem "peerwatch", git: "https://github.com/jward7/peerwatch", tag: "v0.3.1"
 ```
 
 ```sh
